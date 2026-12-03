@@ -14,6 +14,8 @@ Mobil tarayıcı hedefli, tek oyunculu açık dünya oyunu prototipi. Proje hen�
 - Model yüklenemezse basit geometrik yedek modeller
 - Araç etkileşimi ve kamera modu
 - Dokunmatik joystick, harita ve örnek görev/ödül sistemi
+- Yaya yoğunluğu, şehir detay yoğunluğu ve hareket eden basit trafik araçları için ayarlar
+- Oyuncu hareketinde temel yürüme tepkisi
 - Görev ödülünün tarayıcı yerel depolamasında saklanması
 - Mobil cihazlarda daha düşük piksel oranı ve gölge maliyeti
 
@@ -37,7 +39,7 @@ Kenney tarafından hazırlanan ve CC0 1.0 Universal lisansı altında yayımlana
 - [x] GLB dosyalarının depoda bulunduğunun ve glTF başlığının kontrolü
 - [x] Model yükleyici, mobil piksel oranı ve yedek modellerin kod kontrolü
 - [ ] Gerçek Android cihazda oynanış ve dokunmatik kontrol testi
-- [ ] GitHub Actions mobil Chromium testi (son çalıştırma sırada)
+- [ ] GitHub Actions mobil Chromium testi (yaya, trafik ve menü etkileşimleri güncellendi)
 - [ ] Farklı ekran boyutlarında görsel test
 - [ ] CDN ve model indirme sürelerinin gerçek ağda testi
 - [ ] FPS, bellek ve uzun süreli oynanış testi
