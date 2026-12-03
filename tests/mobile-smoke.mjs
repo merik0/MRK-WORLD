@@ -35,7 +35,7 @@ try{
  if(!(await page.locator('#mapPanel').evaluate(e=>e.classList.contains('open'))))throw new Error('Harita açılmadı');
  const world=await page.evaluate(()=>({npcCount:window.__MRK_DEBUG?.npcCount??-1,cityDecorationCount:window.__MRK_DEBUG?.cityDecorationCount??-1,npcDensity:window.__MRK_DEBUG?.npcDensity??-1,cityDensity:window.__MRK_DEBUG?.cityDensity??-1,characterModel:window.__MRK_DEBUG?.characterModel??false}));
  if(world.npcCount<1||world.npcCount>20||world.cityDecorationCount<1||!world.characterModel)throw new Error('Şehir kalabalığı veya karakter oluşturulmadı: '+JSON.stringify(world));
- await page.locator('#settings').click();
+ await page.locator('#hudSettings').click();
  if(!(await page.locator('#npcDensity').count()))throw new Error('NPC yoğunluk ayarı görünmüyor');
  await page.locator('#npcDensity').evaluate(el=>{el.value='20';el.dispatchEvent(new Event('input',{bubbles:true}))});
  const reduced=await page.evaluate(()=>window.__MRK_DEBUG?.npcCount??-1);
