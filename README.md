@@ -4,7 +4,7 @@ Mobil tarayıcı hedefli, tek oyunculu açık dünya oyunu prototipi. Proje hen�
 
 ## Çalıştırma
 - `index.html` dosyasını internet bağlantısı olan modern bir tarayıcıda sunucu üzerinden açın.
-- Three.js ve GLTFLoader jsDelivr CDN üzerinden gelir; Kenney modelleri GitHub'daki bu depodan yüklenir.
+- Three.js ve GLTFLoader ES modülleri jsDelivr CDN üzerinden, import map ile yüklenir; Kenney modelleri GitHub'daki bu depodan yüklenir.
 - Bilgisayarda WASD / ok tuşları, telefonda ekrandaki dokunmatik joystick kullanılır.
 
 ## Şu anki prototip
@@ -37,6 +37,7 @@ Kenney tarafından hazırlanan ve CC0 1.0 Universal lisansı altında yayımlana
 - [x] GLB dosyalarının depoda bulunduğunun ve glTF başlığının kontrolü
 - [x] Model yükleyici, mobil piksel oranı ve yedek modellerin kod kontrolü
 - [ ] Gerçek Android cihazda oynanış ve dokunmatik kontrol testi
+- [ ] GitHub Actions mobil Chromium testi (son çalıştırma sırada)
 - [ ] Farklı ekran boyutlarında görsel test
 - [ ] CDN ve model indirme sürelerinin gerçek ağda testi
 - [ ] FPS, bellek ve uzun süreli oynanış testi
@@ -46,4 +47,4 @@ Kod kontrolleri, gerçek tarayıcıda veya Android cihazda oynanış testi yerin
 
 
 ## Otomatik mobil tarayıcı testi
-GitHub Actions, Chromium ile mobil ekran boyutunda oyunun açılışını, WebGL canvas oluşumunu ve dört GLB modelinin yüklenmesini kontrol eder. Bu test gerçek Android cihaz testi değildir.
+GitHub Actions, Chromium ile 390×844 mobil ekranında oyunun açılışını, WebGL canvas oluşumunu, dört GLB modelinin indirilmesini ve harita/araç düğmelerini kontrol eder; test ekran görüntüsü de üretir. Bu test gerçek Android cihaz testi değildir.
