@@ -1,0 +1,26 @@
+name: Mobile browser smoke test
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Playwright
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Serve game
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/mrk-server.log 2>&1 &
+          echo $! >/tmp/mrk-server.pid
+      - name: Test mobile game startup and 3D assets
+        run: node tests/mobile-smoke.mjs
