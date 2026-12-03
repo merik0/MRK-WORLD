@@ -43,3 +43,7 @@ Kenney tarafından hazırlanan ve CC0 1.0 Universal lisansı altında yayımlana
 - [ ] Android APK paketleme ve kurulum testi
 
 Kod kontrolleri, gerçek tarayıcıda veya Android cihazda oynanış testi yerine geçmez. Modellerin görünümü, ölçeği ve performansı gerçek cihaz testleriyle doğrulanmalıdır.
+
+
+## Otomatik mobil tarayıcı testi
+GitHub Actions, Chromium ile mobil ekran boyutunda oyunun açılışını, WebGL canvas oluşumunu ve dört GLB modelinin yüklenmesini kontrol eder. Bu test gerçek Android cihaz testi değildir.
