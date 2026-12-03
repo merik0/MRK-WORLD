@@ -35,7 +35,11 @@ try{
  if(!(await page.locator('#mapPanel').evaluate(e=>e.classList.contains('open'))))throw new Error('Harita açılmadı');
  await page.locator('#mapClose').click();
  await page.locator('#carBtn').click();
- console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','map open/close','enter vehicle']},null,2));
+ await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
+ await page.locator('#carBtn').click();
+ await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araçtan indin'));
+ if(errors.length)throw new Error('Etkileşimlerden sonra tarayıcı hatası: '+errors.join(' | '));
+ console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','map open/close','enter vehicle','exit vehicle']},null,2));
 }catch(e){
  await page.screenshot({path:'artifacts/mobile-game-failure.png',fullPage:true}).catch(()=>{});
  console.error(JSON.stringify({result:'FAIL',error:e.message,models,consoleErrors:errors},null,2));
