@@ -34,7 +34,7 @@ try{
  await page.locator('#mapBtn').click();
  if(!(await page.locator('#mapPanel').evaluate(e=>e.classList.contains('open'))))throw new Error('Harita açılmadı');
  await page.locator('#mapClose').click();
- const world=await page.evaluate(()=>({npcCount:window.__MRK_DEBUG?.npcCount??-1,cityDecorationCount:window.__MRK_DEBUG?.cityDecorationCount??-1,npcDensity:window.__MRK_DEBUG?.npcDensity??-1,cityDensity:window.__MRK_DEBUG?.cityDensity??-1,characterModel:window.__MRK_DEBUG?.characterModel??false}));
+ const world=await page.evaluate(()=>({npcCount:window.__MRK_DEBUG?.npcCount??-1,cityDecorationCount:window.__MRK_DEBUG?.cityDecorationCount??-1,npcDensity:window.__MRK_DEBUG?.npcDensity??-1,cityDensity:window.__MRK_DEBUG?.cityDensity??-1,trafficCount:window.__MRK_DEBUG?.trafficCount??-1,characterModel:window.__MRK_DEBUG?.characterModel??false}));
  if(world.npcCount<1||world.npcCount>20||world.cityDecorationCount<1||world.trafficCount<1||!world.characterModel)throw new Error('Şehir kalabalığı veya karakter oluşturulmadı: '+JSON.stringify(world));
  await page.locator('#hudSettings').click();
  if(!(await page.locator('#npcDensity').count()))throw new Error('Yaya yoğunluk ayarı görünmüyor');
@@ -49,7 +49,6 @@ try{
  await page.locator('#profileBtn').click();
  if(!(await page.locator('#panel').evaluate(e=>e.classList.contains('open'))))throw new Error('Karakter paneli açılmadı');
  await page.locator('#close').click();
- await page.locator('#mapClose').click();
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
  await page.locator('#carBtn').click();
