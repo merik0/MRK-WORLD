@@ -33,13 +33,24 @@ try{
  if(models.length<4)throw new Error('Dört modelin hepsi yüklenmedi: '+JSON.stringify(models));
  await page.locator('#mapBtn').click();
  if(!(await page.locator('#mapPanel').evaluate(e=>e.classList.contains('open'))))throw new Error('Harita açılmadı');
+ const world=await page.evaluate(()=>({npcCount:window.__MRK_DEBUG?.npcCount??-1,cityDecorationCount:window.__MRK_DEBUG?.cityDecorationCount??-1,npcDensity:window.__MRK_DEBUG?.npcDensity??-1,cityDensity:window.__MRK_DEBUG?.cityDensity??-1,characterModel:window.__MRK_DEBUG?.characterModel??false}));
+ if(world.npcCount<1||world.npcCount>20||world.cityDecorationCount<1||!world.characterModel)throw new Error('Şehir kalabalığı veya karakter oluşturulmadı: '+JSON.stringify(world));
+ await page.locator('#settings').click();
+ if(!(await page.locator('#npcDensity').count()))throw new Error('NPC yoğunluk ayarı görünmüyor');
+ await page.locator('#npcDensity').evaluate(el=>{el.value='20';el.dispatchEvent(new Event('input',{bubbles:true}))});
+ const reduced=await page.evaluate(()=>window.__MRK_DEBUG?.npcCount??-1);
+ if(reduced<1||reduced>=world.npcCount)throw new Error('NPC yoğunluk ayarı çalışmıyor');
+ await page.locator('#close').click();
+ await page.locator('#profileBtn').click();
+ if(!(await page.locator('#panel').evaluate(e=>e.classList.contains('open'))))throw new Error('Karakter paneli açılmadı');
+ await page.locator('#close').click();
  await page.locator('#mapClose').click();
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araçtan indin'));
  if(errors.length)throw new Error('Etkileşimlerden sonra tarayıcı hatası: '+errors.join(' | '));
- console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','map open/close','enter vehicle','exit vehicle']},null,2));
+ console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','NPC/city density','character panel','map open/close','enter vehicle','exit vehicle']},null,2));
 }catch(e){
  await page.screenshot({path:'artifacts/mobile-game-failure.png',fullPage:true}).catch(()=>{});
  console.error(JSON.stringify({result:'FAIL',error:e.message,models,consoleErrors:errors},null,2));
