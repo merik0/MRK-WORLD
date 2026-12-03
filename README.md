@@ -1,38 +1,45 @@
 # MRK WORLD
 
-Mobil tarayıcıda çalışan, tek oyunculu açık dünya oyunu prototipi.
+Mobil tarayıcı hedefli, tek oyunculu açık dünya oyunu prototipi. Proje henüz tamamlanmış bir oyun veya Android APK değildir.
 
 ## Çalıştırma
-- Depodaki `index.html` dosyasını internet bağlantısı olan modern bir mobil tarayıcıda açın.
-- Three.js CDN üzerinden yüklenir; ilk açılışta internet gerekir.
-- Masaüstünde WASD, telefonda ekrandaki joystick ile hareket edin.
+- `index.html` dosyasını internet bağlantısı olan modern bir tarayıcıda sunucu üzerinden açın.
+- Three.js ve GLTFLoader jsDelivr CDN üzerinden gelir; Kenney modelleri GitHub'daki bu depodan yüklenir.
+- Bilgisayarda WASD / ok tuşları, telefonda ekrandaki dokunmatik joystick kullanılır.
 
-## Prototip özellikleri
-- Ana menü, garaj ve ayarlar arayüzü
-- Three.js ile oluşturulan basit 3D şehir
-- Oyuncu karakteri ve prototip araç
+## Şu anki prototip
+- Ana menü, garaj ve ayarlar ekranları
+- Three.js ile 3D şehir sahnesi
+- GLB formatında Kenney şehir binaları, oyuncu karakteri ve spor otomobil
+- Model yüklenemezse basit geometrik yedek modeller
 - Araç etkileşimi ve kamera modu
-- Dokunmatik joystick
-- Görev hedefi ve örnek ödül sistemi
-- Oyuncu, araç ve hedefi gösteren harita penceresi
+- Dokunmatik joystick, harita ve örnek görev/ödül sistemi
+- Görev ödülünün tarayıcı yerel depolamasında saklanması
+- Mobil cihazlarda daha düşük piksel oranı ve gölge maliyeti
 
-## Kullanılan teknoloji ve kaynaklar
-- HTML5: ekran yapısı
-- CSS3: responsive arayüz ve görsel tasarım
-- JavaScript: oyun akışı, kontroller ve görev mantığı
-- Three.js 0.160.0: 3D sahne ve kamera
-- Three.js CDN: `https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js`
+## Teknoloji
+- HTML5 / CSS3: ekranlar ve mobil arayüz
+- JavaScript ES Modules: oyun mantığı ve kontroller
+- Three.js 0.160.0: WebGL 3D sahne
+- Three.js GLTFLoader: glTF/GLB modellerini yükleme
+- GLB: taşınabilir 3D model formatı
 
-Şu aşamada Kenney veya Poly Pizza'dan indirilmiş model/arayüz dosyası projeye eklenmiş değildir. 3D binalar ve araç şu an kod içinde oluşturulan basit prototip geometrileridir. Harici varlıklar eklenirken her dosyanın lisansı ve atıf şartı ayrıca kontrol edilmelidir.
+## Üçüncü taraf 3D varlıklar
+Kenney tarafından hazırlanan ve CC0 1.0 Universal lisansı altında yayımlanan modeller kullanılmıştır. Lisans metni ve model kaynakları:
+- `assets/ATTRIBUTION.md`
+- `assets/licenses/KENNEY-CC0-1.0.txt`
+- Kaynak model kütüphanesi: https://github.com/Hidencod/tge-assets
+- Kenney: https://kenney.nl/
 
 ## Test durumu
-- [x] HTML belge başlangıcı ve mobil viewport kontrolü
-- [x] JavaScript sözdizimi kontrolü
-- [x] JavaScript'in referans verdiği HTML ID'lerinin kontrolü
-- [x] Harita paneli, canvas, stil ve çizim fonksiyonu varlık kontrolü
-- [ ] Gerçek Android cihazda oynanış testi
+- [x] JavaScript modül gövdesinin sözdizimi kontrolü
+- [x] HTML ID referanslarının kontrolü
+- [x] GLB dosyalarının depoda bulunduğunun ve glTF başlığının kontrolü
+- [x] Model yükleyici, mobil piksel oranı ve yedek modellerin kod kontrolü
+- [ ] Gerçek Android cihazda oynanış ve dokunmatik kontrol testi
 - [ ] Farklı ekran boyutlarında görsel test
-- [ ] CDN erişimi ve çevrimdışı davranış testi
-- [ ] Performans ve uzun süreli oynanış testi
+- [ ] CDN ve model indirme sürelerinin gerçek ağda testi
+- [ ] FPS, bellek ve uzun süreli oynanış testi
+- [ ] Android APK paketleme ve kurulum testi
 
-Bu proje henüz tam oyun veya APK değildir. Gerçek cihaz testleri yapılmadan kararlı sürüm olarak değerlendirilmemelidir.
+Kod kontrolleri, gerçek tarayıcıda veya Android cihazda oynanış testi yerine geçmez. Modellerin görünümü, ölçeği ve performansı gerçek cihaz testleriyle doğrulanmalıdır.
