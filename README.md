@@ -50,3 +50,13 @@ Kod kontrolleri, gerçek tarayıcıda veya Android cihazda oynanış testi yerin
 
 ## Otomatik mobil tarayıcı testi
 GitHub Actions, Chromium ile 390×844 mobil ekranında oyunun açılışını, WebGL canvas oluşumunu, dört GLB modelinin indirilmesini ve harita/araç düğmelerini kontrol eder; test ekran görüntüsü de üretir. Bu test gerçek Android cihaz testi değildir.
+
+
+## Project structure
+
+- `index.html`: game interface and page structure.
+- `styles.css`: responsive visual design and mobile controls.
+- `game.js`: Three.js scene, player, vehicles, pedestrians, traffic and gameplay logic.
+- `assets/models/`: CC0 Kenney GLB models; see `assets/ATTRIBUTION.md`.
+
+GitHub's language summary describes the source files it detects; it is not a game-quality score or a measure of the graphics engine. The project uses JavaScript and Three.js for the 3D scene, while HTML provides the page structure and CSS provides the interface styling.
