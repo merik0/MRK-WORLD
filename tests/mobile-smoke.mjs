@@ -1,33 +1,43 @@
 import { chromium } from 'playwright';
+import { mkdir } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 
-const browser = await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']});
-const page = await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
-const errors=[];
-const modelResponses=[];
+await mkdir('artifacts',{recursive:true});
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader']});
+const page=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,isMobile:true,hasTouch:true});
+const errors=[],models=[];
 page.on('pageerror',e=>errors.push(e.message));
 page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-page.on('response',r=>{if(r.url().includes('/assets/models/'))modelResponses.push({url:r.url(),status:r.status()})});
-try {
-  const response=await page.goto('http://127.0.0.1:4173',{waitUntil:'networkidle',timeout:60000});
-  if(!response?.ok()) throw new Error('Sayfa HTTP yanıtı başarısız');
-  await page.locator('#play').click();
-  await page.locator('#scene canvas').waitFor({state:'visible',timeout:30000});
-  await delay(10000);
-  const ui=await page.evaluate(()=>({
-    canvas:!!document.querySelector('#scene canvas'),
-    canvasWidth:document.querySelector('#scene canvas')?.width||0,
-    canvasHeight:document.querySelector('#scene canvas')?.height||0,
-    hud:getComputedStyle(document.querySelector('#hud')).display,
-    menu:getComputedStyle(document.querySelector('#menu')).display
-  }));
-  if(!ui.canvas||ui.canvasWidth===0||ui.canvasHeight===0) throw new Error('WebGL canvas oluşturulamadı');
-  if(ui.hud==='none'||ui.menu!=='none') throw new Error('Oyun arayüzü beklenen duruma geçmedi');
-  if(errors.length) throw new Error('Tarayıcı hataları: '+errors.join(' | '));
-  if(modelResponses.some(x=>x.status!==200)) throw new Error('3D model isteği başarısız: '+JSON.stringify(modelResponses));
-  if(modelResponses.length<4) throw new Error('Dört model isteğinin tamamı görülmedi: '+JSON.stringify(modelResponses));
-  console.log(JSON.stringify({result:'PASS',ui,models:modelResponses,consoleErrors:errors},null,2));
-} catch(e) {
-  console.error(JSON.stringify({result:'FAIL',error:e.message,models:modelResponses,consoleErrors:errors},null,2));
-  process.exitCode=1;
-} finally { await browser.close(); }
+page.on('response',r=>{if(r.url().includes('/assets/models/'))models.push({url:r.url(),status:r.status()})});
+try{
+ const response=await page.goto('http://127.0.0.1:4173',{waitUntil:'domcontentloaded',timeout:60000});
+ if(!response?.ok())throw new Error('Sayfa HTTP yanıtı başarısız');
+ await page.locator('#play').click();
+ await page.locator('#scene canvas').waitFor({state:'visible',timeout:30000});
+ await delay(9000);
+ const ui=await page.evaluate(()=>({
+  canvas:!!document.querySelector('#scene canvas'),
+  canvasWidth:document.querySelector('#scene canvas')?.width||0,
+  canvasHeight:document.querySelector('#scene canvas')?.height||0,
+  hud:getComputedStyle(document.querySelector('#hud')).display,
+  menu:getComputedStyle(document.querySelector('#menu')).display,
+  mobileMedia:matchMedia('(max-width: 600px)').matches,
+  viewportWidth:innerWidth
+ }));
+ await page.screenshot({path:'artifacts/mobile-game.png',fullPage:true});
+ if(!ui.canvas||!ui.canvasWidth||!ui.canvasHeight)throw new Error('WebGL canvas oluşturulamadı');
+ if(ui.hud==='none'||ui.menu!=='none')throw new Error('Oyun arayüzü doğru açılmadı');
+ if(!ui.mobileMedia||ui.viewportWidth!==390)throw new Error('Mobil CSS görünümü uygulanmadı');
+ if(errors.length)throw new Error('Tarayıcı hataları: '+errors.join(' | '));
+ if(models.some(x=>x.status!==200))throw new Error('Model indirme hatası: '+JSON.stringify(models));
+ if(models.length<4)throw new Error('Dört modelin hepsi yüklenmedi: '+JSON.stringify(models));
+ await page.locator('#mapBtn').click();
+ if(!(await page.locator('#mapPanel').evaluate(e=>e.classList.contains('open'))))throw new Error('Harita açılmadı');
+ await page.locator('#mapClose').click();
+ await page.locator('#carBtn').click();
+ console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','map open/close','enter vehicle']},null,2));
+}catch(e){
+ await page.screenshot({path:'artifacts/mobile-game-failure.png',fullPage:true}).catch(()=>{});
+ console.error(JSON.stringify({result:'FAIL',error:e.message,models,consoleErrors:errors},null,2));
+ process.exitCode=1;
+}finally{await browser.close();}
