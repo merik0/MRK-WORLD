@@ -1,0 +1,8 @@
+{
+  "appId": "com.mrk.world",
+  "appName": "MRK WORLD",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
