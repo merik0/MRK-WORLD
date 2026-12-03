@@ -8,12 +8,12 @@ permissions:
 jobs:
   mobile-browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       - name: Install Playwright
         run: npm install --no-save playwright
       - name: Install Chromium
@@ -22,5 +22,12 @@ jobs:
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/mrk-server.log 2>&1 &
           echo $! >/tmp/mrk-server.pid
-      - name: Test mobile game startup and 3D assets
+      - name: Test mobile game startup, assets and controls
         run: node tests/mobile-smoke.mjs
+      - name: Upload mobile screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mrk-world-mobile-test
+          path: artifacts/
+          if-no-files-found: ignore
