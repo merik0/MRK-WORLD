@@ -22,6 +22,9 @@ jobs:
         run: |
           python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/mrk-server.log 2>&1 &
           echo $! >/tmp/mrk-server.pid
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:4173 >/dev/null && exit 0; sleep 1; done
+          cat /tmp/mrk-server.log
+          exit 1
       - name: Test mobile game startup, assets and controls
         run: node tests/mobile-smoke.mjs
       - name: Upload mobile screenshot
