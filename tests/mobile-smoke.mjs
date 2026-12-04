@@ -12,6 +12,12 @@ page.on('response',r=>{if(r.url().includes('/assets/models/'))models.push({url:r
 try{
  const response=await page.goto('http://127.0.0.1:4173',{waitUntil:'domcontentloaded',timeout:60000});
  if(!response?.ok())throw new Error('Sayfa HTTP yanıtı başarısız');
+ await page.locator('#garage').click();
+ if(!(await page.locator('#panel').evaluate(e=>e.classList.contains('open'))))throw new Error('Garaj paneli açılmadı');
+ await page.locator('#buyEngine').click();
+ const garageUpgrade=await page.evaluate(()=>({engine:localStorage.getItem('mrkEngineLevel'),money:localStorage.getItem('mrkMoney')}));
+ if(garageUpgrade.engine!=='1'||garageUpgrade.money!=='650')throw new Error('Garaj motor yükseltmesi veya para düşümü başarısız: '+JSON.stringify(garageUpgrade));
+ await page.locator('#close').click();
  await page.locator('#play').click();
  await page.locator('#scene canvas').waitFor({state:'visible',timeout:30000});
  await delay(9000);
@@ -61,7 +67,7 @@ try{
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araçtan indin'));
  if(errors.length)throw new Error('Etkileşimlerden sonra tarayıcı hatası: '+errors.join(' | '));
- console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','pedestrian/traffic/city density','character panel','map open/close','mission progression and reward','enter vehicle','exit vehicle']},null,2));
+ console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','pedestrian/traffic/city density','character panel','map open/close','garage upgrade purchase','mission progression and reward','enter vehicle','exit vehicle']},null,2));
 }catch(e){
  await page.screenshot({path:'artifacts/mobile-game-failure.png',fullPage:true}).catch(()=>{});
  console.error(JSON.stringify({result:'FAIL',error:e.message,models,consoleErrors:errors},null,2));
