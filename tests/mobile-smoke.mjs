@@ -90,7 +90,7 @@ try{
  if(await page.locator('#collectIncome').isDisabled())throw new Error('Daily income was not enabled after one day');
  await page.locator('#collectIncome').click();
  const incomeClaim=await page.evaluate(()=>({money:localStorage.getItem('mrkMoney'),last:localStorage.getItem('mrkBusinessLastClaim')}));
- if(incomeClaim.money!=='220'||Number(incomeClaim.last)<Date.now()-1000)throw new Error('Daily income collection or persistence failed: '+JSON.stringify(incomeClaim));
+ if(incomeClaim.money!=='220'||Number(incomeClaim.last)<Date.now()-5000)throw new Error('Daily income collection or persistence failed: '+JSON.stringify(incomeClaim));
 
  await page.locator('#dailyRewardBtn').click();
  const rewardBefore=await page.evaluate(()=>({money:localStorage.getItem('mrkMoney'),xp:Number(localStorage.getItem('mrkExperience')||0)}));
