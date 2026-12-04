@@ -51,8 +51,6 @@ try{
  await page.locator('#close').click();
  const missionBefore=await page.evaluate(()=>window.__MRK_DEBUG.missionIndex);
  const balanceBefore=await page.locator('#cash').textContent();
- await page.evaluate(()=>{const g=window.__MRK_DEBUG;const p=g.playerPosition||[0,0,0];});
- await page.evaluate(()=>{const goal=document.querySelector('#task');});
  await page.evaluate(()=>{const debug=window.__MRK_DEBUG;debug.setPlayerPosition(34,0,-34)});
  await page.waitForFunction(()=>window.__MRK_DEBUG.missionIndex===1,{timeout:5000});
  const missionAfter=await page.evaluate(()=>window.__MRK_DEBUG.missionIndex);
@@ -63,7 +61,7 @@ try{
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araçtan indin'));
  if(errors.length)throw new Error('Etkileşimlerden sonra tarayıcı hatası: '+errors.join(' | '));
- console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','pedestrian/traffic/city density','character panel','map open/close','enter vehicle','exit vehicle']},null,2));
+ console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','pedestrian/traffic/city density','character panel','map open/close','mission progression and reward','enter vehicle','exit vehicle']},null,2));
 }catch(e){
  await page.screenshot({path:'artifacts/mobile-game-failure.png',fullPage:true}).catch(()=>{});
  console.error(JSON.stringify({result:'FAIL',error:e.message,models,consoleErrors:errors},null,2));
