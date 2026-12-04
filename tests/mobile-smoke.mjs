@@ -49,6 +49,15 @@ try{
  await page.locator('#profileBtn').click();
  if(!(await page.locator('#panel').evaluate(e=>e.classList.contains('open'))))throw new Error('Karakter paneli açılmadı');
  await page.locator('#close').click();
+ const missionBefore=await page.evaluate(()=>window.__MRK_DEBUG.missionIndex);
+ const balanceBefore=await page.locator('#cash').textContent();
+ await page.evaluate(()=>{const g=window.__MRK_DEBUG;const p=g.playerPosition||[0,0,0];});
+ await page.evaluate(()=>{const goal=document.querySelector('#task');});
+ await page.evaluate(()=>{const debug=window.__MRK_DEBUG;debug.setPlayerPosition(34,0,-34)});
+ await page.waitForFunction(()=>window.__MRK_DEBUG.missionIndex===1,{timeout:5000});
+ const missionAfter=await page.evaluate(()=>window.__MRK_DEBUG.missionIndex);
+ const balanceAfter=await page.locator('#cash').textContent();
+ if(missionAfter!==missionBefore+1||balanceAfter===balanceBefore)throw new Error('Mission progression or reward failed');
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
  await page.locator('#carBtn').click();
