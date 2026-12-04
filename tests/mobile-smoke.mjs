@@ -92,6 +92,17 @@ try{
  const incomeClaim=await page.evaluate(()=>({money:localStorage.getItem('mrkMoney'),last:localStorage.getItem('mrkBusinessLastClaim')}));
  if(incomeClaim.money!=='220'||Number(incomeClaim.last)<Date.now()-1000)throw new Error('Daily income collection or persistence failed: '+JSON.stringify(incomeClaim));
 
+ await page.locator('#dailyRewardBtn').click();
+ const rewardBefore=await page.evaluate(()=>({money:localStorage.getItem('mrkMoney'),xp:Number(localStorage.getItem('mrkExperience')||0)}));
+ await page.locator('#claimDaily').click();
+ const dailyReward=await page.evaluate(()=>({money:localStorage.getItem('mrkMoney'),xp:Number(localStorage.getItem('mrkExperience')||0),level:localStorage.getItem('mrkPlayerLevel'),date:localStorage.getItem('mrkDailyRewardDate'),today:new Date().toLocaleDateString('en-CA')}));
+ if(Number(dailyReward.money)!==Number(rewardBefore.money)+250||dailyReward.xp!==rewardBefore.xp+50||dailyReward.date!==dailyReward.today)throw new Error('Daily reward money/XP/save failed: '+JSON.stringify({rewardBefore,dailyReward}));
+ if(!(await page.locator('#claimDaily').isDisabled()))throw new Error('Daily reward could be claimed more than once');
+ await page.locator('#close').click();
+ await page.locator('#character').click();
+ const characterPanel=await page.locator('#panelBody').textContent();
+ if(!characterPanel.includes('Seviye')||!characterPanel.includes('500'))throw new Error('Character level/XP panel did not show updated progress');
+
  await page.locator('#close').click();
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
