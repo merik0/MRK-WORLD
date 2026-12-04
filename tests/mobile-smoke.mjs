@@ -79,6 +79,18 @@ try{
  await page.locator('#home_villa').click();
  if(!(await page.locator('#home_villa').isDisabled()))throw new Error('Unaffordable property purchase was not blocked');
  await page.locator('#close').click();
+ await page.locator('#businessBtn').click();
+ if(!(await page.locator('#panel').evaluate(e=>e.classList.contains('open'))))throw new Error('Business panel did not open');
+ await page.locator('#business_kiosk').click();
+ const businessPurchase=await page.evaluate(()=>({owned:JSON.parse(localStorage.getItem('mrkOwnedBusinesses')||'[]'),money:localStorage.getItem('mrkMoney')}));
+ if(!businessPurchase.owned.includes('kiosk')||businessPurchase.money!=='100')throw new Error('Business purchase or balance update failed: '+JSON.stringify(businessPurchase));
+ await page.evaluate(()=>window.__MRK_DEBUG.setBusinessLastClaim(Date.now()-86401000));
+ if(await page.locator('#collectIncome').isDisabled())throw new Error('Daily income was not enabled after one day');
+ await page.locator('#collectIncome').click();
+ const incomeClaim=await page.evaluate(()=>({money:localStorage.getItem('mrkMoney'),last:localStorage.getItem('mrkBusinessLastClaim')}));
+ if(incomeClaim.money!=='220'||Number(incomeClaim.last)<Date.now()-1000)throw new Error('Daily income collection or persistence failed: '+JSON.stringify(incomeClaim));
+
+ await page.locator('#close').click();
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
  await page.locator('#carBtn').click();
