@@ -14,6 +14,7 @@ try{
  if(!response?.ok())throw new Error('Sayfa HTTP yanıtı başarısız');
  await page.locator('#play').click();
  await page.locator('#scene canvas').waitFor({state:'visible',timeout:30000});
+ await page.waitForFunction(()=>window.__MRK_DEBUG?.playerPosition?.length===3,{timeout:10000}).catch(()=>{});
  await delay(9000);
  const ui=await page.evaluate(()=>({
   canvas:!!document.querySelector('#scene canvas'),
@@ -53,6 +54,11 @@ try{
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araçtan indin'));
+ const beforeDiagonal=await page.evaluate(()=>window.__MRK_DEBUG.playerPosition);
+ await page.keyboard.down('w');await page.keyboard.down('d');await delay(500);await page.keyboard.up('w');await page.keyboard.up('d');
+ const afterDiagonal=await page.evaluate(()=>window.__MRK_DEBUG.playerPosition);
+ const moveX=afterDiagonal[0]-beforeDiagonal[0],moveZ=afterDiagonal[2]-beforeDiagonal[2];
+ if(moveX<=0||moveZ>=0||Math.abs(Math.abs(moveX/moveZ)-1)>.08)throw new Error('Diagonal movement is not normalized: '+JSON.stringify({moveX,moveZ}));
  if(errors.length)throw new Error('Etkileşimlerden sonra tarayıcı hatası: '+errors.join(' | '));
  console.log(JSON.stringify({result:'PASS',ui,models,consoleErrors:errors,interactions:['start','pedestrian/traffic/city density','character panel','map open/close','enter vehicle','exit vehicle']},null,2));
 }catch(e){
