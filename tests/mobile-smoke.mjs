@@ -25,7 +25,7 @@ try{
   viewportWidth:innerWidth
  }));
  await page.screenshot({path:'artifacts/mobile-game.png',fullPage:true});
- if(!ui.canvas||!ui.canvasWidth||!ui.canvasHeight)throw new Error('WebGL canvas oluşturulamadı');
+ if(!ui.canvas||!ui.canvasWidth||!ui.canvasHeight)throw new Error('WebGL canvas oluşturulamadı');const collision=await page.evaluate(()=>({count:window.__MRK_DEBUG?.buildingCount??0,blocked:window.__MRK_DEBUG?.isBlocked(8.5,8.5,.5)??false,animation:window.__MRK_DEBUG?.fallbackAnimationReady??false}));if(collision.count<1||!collision.blocked||!collision.animation)throw new Error('Bina çarpışması veya karakter animasyon hazırlığı başarısız: '+JSON.stringify(collision));
  if(ui.hud==='none'||ui.menu!=='none')throw new Error('Oyun arayüzü doğru açılmadı');
  if(!ui.mobileMedia||ui.viewportWidth!==390)throw new Error('Mobil CSS görünümü uygulanmadı');
  if(errors.length)throw new Error('Tarayıcı hataları: '+errors.join(' | '));
