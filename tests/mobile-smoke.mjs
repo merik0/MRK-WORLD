@@ -17,6 +17,9 @@ try{
  await page.locator('#buyEngine').click();
  const garageUpgrade=await page.evaluate(()=>({engine:localStorage.getItem('mrkEngineLevel'),money:localStorage.getItem('mrkMoney')}));
  if(garageUpgrade.engine!=='1'||garageUpgrade.money!=='650')throw new Error('Garaj motor yükseltmesi veya para düşümü başarısız: '+JSON.stringify(garageUpgrade));
+ await page.locator('#buyHandling').click();
+ const handlingUpgrade=await page.evaluate(()=>({handling:localStorage.getItem('mrkHandlingLevel'),money:localStorage.getItem('mrkMoney')}));
+ if(handlingUpgrade.handling!=='1'||handlingUpgrade.money!=='200')throw new Error('Garaj yol tutuş yükseltmesi veya para düşümü başarısız: '+JSON.stringify(handlingUpgrade));
  await page.locator('#close').click();
  await page.locator('#play').click();
  await page.locator('#scene canvas').waitFor({state:'visible',timeout:30000});
@@ -61,7 +64,13 @@ try{
  await page.waitForFunction(()=>window.__MRK_DEBUG.missionIndex===1,{timeout:5000});
  const missionAfter=await page.evaluate(()=>window.__MRK_DEBUG.missionIndex);
  const balanceAfter=await page.locator('#cash').textContent();
- if(missionAfter!==missionBefore+1||balanceAfter===balanceBefore)throw new Error('Mission progression or reward failed');
+ if(missionAfter!==missionBefore+1||balanceAfter===balanceBefore)throw new Error('First mission progression or reward failed');
+ await page.evaluate(()=>window.__MRK_DEBUG.setPlayerPosition(-34,0,-34));
+ await page.waitForFunction(()=>window.__MRK_DEBUG.missionIndex===2,{timeout:5000});
+ await page.evaluate(()=>window.__MRK_DEBUG.setPlayerPosition(-34,0,34));
+ await page.waitForFunction(()=>window.__MRK_DEBUG.missionIndex===3,{timeout:5000});
+ const finalProgress=await page.evaluate(()=>({index:window.__MRK_DEBUG.missionIndex,money:localStorage.getItem('mrkMoney'),done:localStorage.getItem('mrkMissionDone')}));
+ if(finalProgress.index!==3||finalProgress.money!=='1300'||finalProgress.done!=='1')throw new Error('All mission rewards or completion save failed: '+JSON.stringify(finalProgress));
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
  await page.locator('#carBtn').click();
