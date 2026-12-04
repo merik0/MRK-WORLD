@@ -76,8 +76,10 @@ try{
  await page.locator('#home_apartment').click();
  const propertySave=await page.evaluate(()=>({owned:JSON.parse(localStorage.getItem('mrkOwnedHomes')||'[]'),active:localStorage.getItem('mrkActiveHome'),money:localStorage.getItem('mrkMoney')}));
  if(!propertySave.owned.includes('apartment')||propertySave.active!=='apartment'||propertySave.money!=='400')throw new Error('Home purchase or save failed: '+JSON.stringify(propertySave));
- await page.locator('#home_villa').click();
  if(!(await page.locator('#home_villa').isDisabled()))throw new Error('Unaffordable property purchase was not blocked');
+ await page.locator('#home_villa').evaluate(el=>el.click());
+ const villaBalance=await page.evaluate(()=>localStorage.getItem('mrkMoney'));
+ if(villaBalance!=='400')throw new Error('Unaffordable property purchase changed the balance');
  await page.locator('#close').click();
  await page.locator('#businessBtn').click();
  if(!(await page.locator('#panel').evaluate(e=>e.classList.contains('open'))))throw new Error('Business panel did not open');
