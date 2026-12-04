@@ -71,6 +71,14 @@ try{
  await page.waitForFunction(()=>window.__MRK_DEBUG.missionIndex===3,{timeout:5000});
  const finalProgress=await page.evaluate(()=>({index:window.__MRK_DEBUG.missionIndex,money:localStorage.getItem('mrkMoney'),done:localStorage.getItem('mrkMissionDone')}));
  if(finalProgress.index!==3||finalProgress.money!=='1300'||finalProgress.done!=='1')throw new Error('All mission rewards or completion save failed: '+JSON.stringify(finalProgress));
+ await page.locator('#homeBtn').click();
+ if(!(await page.locator('#panel').evaluate(e=>e.classList.contains('open'))))throw new Error('Property panel did not open');
+ await page.locator('#home_apartment').click();
+ const propertySave=await page.evaluate(()=>({owned:JSON.parse(localStorage.getItem('mrkOwnedHomes')||'[]'),active:localStorage.getItem('mrkActiveHome'),money:localStorage.getItem('mrkMoney')}));
+ if(!propertySave.owned.includes('apartment')||propertySave.active!=='apartment'||propertySave.money!=='400')throw new Error('Home purchase or save failed: '+JSON.stringify(propertySave));
+ await page.locator('#home_villa').click();
+ if(!(await page.locator('#home_villa').isDisabled()))throw new Error('Unaffordable property purchase was not blocked');
+ await page.locator('#close').click();
  await page.locator('#carBtn').click();
  await page.waitForFunction(()=>document.querySelector('#toast')?.textContent.includes('Araca bindin'));
  await page.locator('#carBtn').click();
