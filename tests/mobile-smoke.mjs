@@ -101,7 +101,7 @@ try{
  await page.locator('#close').click();
  await page.locator('#character').click();
  const characterPanel=await page.locator('#panelBody').textContent();
- if(!characterPanel.includes('Seviye')||!characterPanel.includes('500'))throw new Error('Character level/XP panel did not show updated progress');
+ if(!characterPanel.includes('Seviye')||!characterPanel.includes('XP')||!characterPanel.includes(String(dailyReward.xp)))throw new Error('Character level/XP panel did not show updated progress: '+characterPanel);
 
  await page.locator('#close').click();
  await page.locator('#carBtn').click();
