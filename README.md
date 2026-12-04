@@ -1,6 +1,6 @@
 # MRK WORLD
 
-Mobil tarayıcı hedefli, tek oyunculu açık dünya oyunu prototipi. Proje henüz tamamlanmış bir oyun veya Android APK değildir.
+Mobil tarayıcı hedefli, tek oyunculu açık dünya oyunu prototipi. Proje henüz tamamlanmış bir oyun değildir; GitHub Actions üzerinden test amaçlı imzalanmamış Android debug APK üretilebilir.
 
 ## Çalıştırma
 - `index.html` dosyasını internet bağlantısı olan modern bir tarayıcıda sunucu üzerinden açın.
@@ -39,11 +39,12 @@ Kenney tarafından hazırlanan ve CC0 1.0 Universal lisansı altında yayımlana
 - [x] GLB dosyalarının depoda bulunduğunun ve glTF başlığının kontrolü
 - [x] Model yükleyici, mobil piksel oranı ve yedek modellerin kod kontrolü
 - [ ] Gerçek Android cihazda oynanış ve dokunmatik kontrol testi
-- [ ] GitHub Actions mobil Chromium testi (yaya, trafik ve menü etkileşimleri güncellendi)
+- [x] GitHub Actions mobil Chromium testi (4 Aralık 2026: başarılı)
 - [ ] Farklı ekran boyutlarında görsel test
 - [ ] CDN ve model indirme sürelerinin gerçek ağda testi
 - [ ] FPS, bellek ve uzun süreli oynanış testi
-- [ ] Android APK paketleme ve kurulum testi
+- [x] GitHub Actions Android debug APK derlemesi (4 Aralık 2026: başarılı)
+- [ ] Gerçek Android cihazda APK kurulumu ve oynanış testi
 
 Kod kontrolleri, gerçek tarayıcıda veya Android cihazda oynanış testi yerine geçmez. Modellerin görünümü, ölçeği ve performansı gerçek cihaz testleriyle doğrulanmalıdır.
 
